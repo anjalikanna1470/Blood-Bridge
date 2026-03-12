@@ -1,0 +1,335 @@
+/* RESET */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family: "Segoe UI", sans-serif;
+background:#0a0a0a;
+color:#f5f5f5;
+min-height:100vh;
+overflow-x:hidden;
+}
+
+
+/* BACKGROUND AMBIENT */
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background:
+radial-gradient(circle at 20% 40%, rgba(231,76,60,0.08), transparent 40%),
+radial-gradient(circle at 80% 20%, rgba(231,76,60,0.05), transparent 40%);
+z-index:-1;
+}
+
+
+/* HEADER */
+
+header{
+background:rgba(15,15,15,0.95);
+backdrop-filter:blur(10px);
+padding:20px;
+border-bottom:1px solid #222;
+animation:fadeDown 0.8s ease;
+}
+
+.header-container{
+max-width:1100px;
+margin:auto;
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.logo{
+font-size:32px;
+animation:heartbeat 1.6s infinite;
+}
+
+.brand h1{
+font-size:24px;
+letter-spacing:1px;
+}
+
+.brand p{
+font-size:12px;
+color:#999;
+}
+
+.live-info{
+margin-left:auto;
+font-size:13px;
+color:#e74c3c;
+animation:pulse 2s infinite;
+}
+
+
+/* NAVIGATION */
+
+nav{
+max-width:1100px;
+margin:auto;
+display:flex;
+gap:12px;
+margin-top:15px;
+}
+
+.tab-btn{
+padding:10px 20px;
+background:#1b1b1b;
+border:none;
+border-radius:6px;
+color:#bbb;
+cursor:pointer;
+transition:all .3s;
+}
+
+.tab-btn:hover{
+background:#2b2b2b;
+transform:translateY(-2px);
+}
+
+.tab-btn.active{
+background:#e74c3c;
+color:white;
+box-shadow:0 0 15px rgba(231,76,60,0.5);
+}
+
+
+/* MAIN */
+
+main{
+max-width:1100px;
+margin:auto;
+padding:40px 20px;
+animation:fadeUp 0.8s ease;
+}
+
+h2{
+margin-bottom:25px;
+font-size:24px;
+}
+
+
+/* FILTER SECTION */
+
+.filters{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-bottom:25px;
+}
+
+.filters input,
+.filters select{
+padding:12px;
+background:#111;
+border:1px solid #333;
+color:white;
+border-radius:6px;
+transition:all .3s;
+}
+
+.filters input:focus,
+.filters select:focus{
+outline:none;
+border-color:#e74c3c;
+box-shadow:0 0 10px rgba(231,76,60,0.5);
+}
+
+.filters button{
+padding:12px 20px;
+background:linear-gradient(135deg,#c0392b,#e74c3c);
+border:none;
+color:white;
+border-radius:6px;
+cursor:pointer;
+transition:all .3s;
+}
+
+.filters button:hover{
+transform:translateY(-2px);
+box-shadow:0 5px 20px rgba(231,76,60,0.5);
+}
+
+
+/* FORM */
+
+.form{
+max-width:400px;
+display:flex;
+flex-direction:column;
+gap:12px;
+}
+
+.form input,
+.form select{
+padding:12px;
+background:#111;
+border:1px solid #333;
+border-radius:6px;
+color:white;
+transition:all .3s;
+}
+
+.form input:focus,
+.form select:focus{
+outline:none;
+border-color:#e74c3c;
+box-shadow:0 0 10px rgba(231,76,60,0.5);
+}
+
+.form button{
+padding:13px;
+background:linear-gradient(135deg,#c0392b,#e74c3c);
+border:none;
+border-radius:6px;
+cursor:pointer;
+color:white;
+font-size:15px;
+transition:all .3s;
+}
+
+.form button:hover{
+transform:translateY(-2px);
+box-shadow:0 6px 20px rgba(231,76,60,0.5);
+}
+
+
+/* DONOR CARDS */
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+gap:18px;
+margin-top:25px;
+}
+
+.card{
+background:#111;
+border-radius:10px;
+padding:20px;
+border:1px solid #222;
+transition:all .3s;
+position:relative;
+overflow:hidden;
+}
+
+.card:hover{
+transform:translateY(-5px);
+border-color:#e74c3c;
+box-shadow:0 8px 30px rgba(231,76,60,0.3);
+}
+
+.card h3{
+margin-bottom:6px;
+font-size:18px;
+}
+
+.card p{
+font-size:13px;
+color:#aaa;
+margin-bottom:4px;
+}
+
+.card a{
+display:inline-block;
+margin-top:10px;
+background:#e74c3c;
+padding:8px 14px;
+border-radius:6px;
+color:white;
+text-decoration:none;
+transition:all .3s;
+}
+
+.card a:hover{
+background:#ff4d3f;
+}
+
+
+/* TOAST MESSAGE */
+
+#toast{
+position:fixed;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+background:#1b1b1b;
+border:1px solid #e74c3c;
+padding:12px 20px;
+border-radius:8px;
+display:none;
+animation:toastFade .4s ease;
+}
+
+
+/* ANIMATIONS */
+
+@keyframes heartbeat{
+0%,100%{transform:scale(1)}
+25%{transform:scale(1.2)}
+50%{transform:scale(1)}
+}
+
+@keyframes pulse{
+0%,100%{opacity:1}
+50%{opacity:0.5}
+}
+
+@keyframes fadeDown{
+from{
+opacity:0;
+transform:translateY(-20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@keyframes toastFade{
+from{
+opacity:0;
+transform:translate(-50%,-20px);
+}
+to{
+opacity:1;
+transform:translate(-50%,0);
+}
+}
+
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+nav{
+flex-direction:column;
+}
+
+.filters{
+flex-direction:column;
+}
+
+.cards{
+grid-template-columns:1fr;
+}
+
+}

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BloodBridge</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+<header>
+
+<div class="header-container">
+
+<div class="logo">🩸</div>
+
+<div class="brand">
+<h1>BloodBridge</h1>
+<p>Connecting Lives · Saving Futures</p>
+</div>
+
+<div class="live-info">
+<span id="avail-count">0 donors available</span>
+</div>
+
+</div>
+
+
+<nav>
+
+<button class="tab-btn active" onclick="switchTab('search',this)">
+Find Donors
+</button>
+
+<button class="tab-btn" onclick="switchTab('register',this)">
+Become a Donor
+</button>
+
+<button class="tab-btn" onclick="switchTab('emergency',this)">
+Emergency
+</button>
+
+</nav>
+
+</header>
+
+
+
+<main>
+
+<!-- SEARCH PAGE -->
+
+<section id="tab-search">
+
+<h2>Find Blood Donor</h2>
+
+<div class="filters">
+
+<select id="sel-blood">
+<option value="">All Blood Groups</option>
+</select>
+
+<input id="inp-city" placeholder="Enter City">
+
+<button onclick="renderCards()">
+Find
+</button>
+
+</div>
+
+<div id="cards-grid" class="cards"></div>
+
+</section>
+
+
+
+<!-- REGISTER PAGE -->
+
+<section id="tab-register" style="display:none">
+
+<h2>Become a Donor</h2>
+
+<div class="form">
+
+<input id="r-name" placeholder="Full Name">
+
+<input id="r-age" type="number" placeholder="Age">
+
+<input id="r-city" placeholder="City">
+
+<input id="r-phone" placeholder="Phone Number">
+
+<select id="r-blood">
+<option value="">Select Blood Group</option>
+</select>
+
+<button onclick="registerDonor()">
+Register Donor
+</button>
+
+</div>
+
+</section>
+
+
+
+<!-- EMERGENCY PAGE -->
+
+<section id="tab-emergency" style="display:none">
+
+<h2>Emergency Request</h2>
+
+<div class="form">
+
+<input id="e-name" placeholder="Patient Name">
+
+<input id="e-hospital" placeholder="Hospital">
+
+<input id="e-phone" placeholder="Contact">
+
+<select id="e-blood">
+<option value="">Required Blood Group</option>
+</select>
+
+<button onclick="sendEmergency()">
+Send Alert
+</button>
+
+</div>
+
+</section>
+
+
+</main>
+
+<div id="toast"></div>
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
